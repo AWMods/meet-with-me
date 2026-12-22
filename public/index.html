@@ -18,14 +18,15 @@ button{cursor:pointer;font-weight:600}button:active{transform:scale(.96)}
 #log p{border-end-start-radius:4px}#start{padding:14px;font-size:1.15rem}#head{align-items:center}#who{min-width:0}#tabs button{padding:8px 2px}
 #form>*{flex:0 0 auto}#form input{flex:1;min-width:0}
 #panel{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
-#log .op{display:flex;flex-direction:column;gap:6px;margin:auto;text-align:center}</style></head><body><main>
+#log .op{display:flex;flex-direction:column;gap:6px;margin:auto;text-align:center}html,body{overflow:hidden;width:100%}main{width:100%;min-width:0}
+#head>#tools{flex:0 0 auto}#head>#who{flex:1}#form button{padding:10px 12px}</style></head><body><main>
 <section id="home"><h1>Meet With Me</h1><p id="count" style="text-align:center"></p>
 <div class="row"><button data-g="ولد" aria-pressed="false">أنا ولد</button><button data-g="بنت" aria-pressed="false">أنا بنت</button></div><br>
 <div class="row"><select id="country" aria-label="البلد"></select></div>
 <p><label><input type="checkbox" id="adult"> عندي 18 سنة أو أكتر وموافق على <a href="terms.html" target="_blank">الشروط والخصوصية</a></label></p>
 <div class="row"><button class="on" id="start">ابدأ الشات</button></div><p id="err" role="alert"></p>
 <div id="list"></div></section>
-<div class="row" id="head" hidden><div id="who"></div><div class="row" id="tools" style="flex:0"><button id="keep" aria-label="خلينا على تواصل">🤝</button><button id="report" aria-label="تبليغ وحظر">🚩</button></div></div>
+<div class="row" id="head" hidden><div id="who"></div><div class="row" id="tools"><button id="keep" aria-label="خلينا على تواصل">🤝</button><button id="report" aria-label="تبليغ وحظر">🚩</button></div></div>
 <div class="row" id="tabs" hidden><button data-t="chat" class="on">💬 الشات</button><button data-t="f">👥 الأصحاب</button><button data-t="h">🕘 السجل</button></div>
 <div id="panel" hidden></div><div id="log" hidden aria-live="polite"></div><div id="game" hidden></div>
 <div class="row" id="games" hidden><button data-n="xo">XO</button><button data-n="c4">4 في صف</button><button data-n="rps">حجرة ورقة</button><button data-n="wyr">تختار إيه</button></div>
@@ -65,11 +66,11 @@ function home(){friend=null;view(['home']);const L=$('list');L.textContent='';
  D.chats.slice(-10).reverse().forEach(c=>el('button','🕘 '+c.name,L,()=>open(c.name,c.log)))}
 function connect(then){if(!gender||!$('adult').checked)return $('err').textContent='اختار جنسك ووافق على الشروط الأول';
  if(ws&&ws.readyState===1)ws.close();
- ws=new WebSocket(location.origin.replace('http','ws'));ws.onmessage=on;ws.onclose=e=>{if(e.target===ws)$('who').textContent='الاتصال اتقطع، حدّث الصفحة'};
+ ws=new WebSocket(location.origin.replace('http','ws')+'/ws');ws.onmessage=on;ws.onclose=e=>{if(e.target===ws)$('who').textContent='الاتصال اتقطع، حدّث الصفحة'};
  ws.onopen=()=>{out({t:'start',gender,country:$('country').value,adult:true,secret:D.secret,blocked:D.blocked});then()}}
 let waitingView=false;
 function on(e){const m=JSON.parse(e.data);
- if(m.t==='n'){$('count').textContent='🟢 متصل دلوقتي: '+m.n;$('next').textContent='التالي';$('text').placeholder='متصل: '+m.n;return}
+ if(m.t==='n'){$('count').textContent='🟢 متصل دلوقتي: '+m.n;$('next').textContent='التالي';$('text').placeholder='اكتب حاجة... (🟢 '+m.n+')';return}
  if(m.t==='fm'){const f=D.friends[m.from];if(!f||f.key!==m.key)return;f.log.push([m.text,false]);f.at=Date.now();save();if(friend===m.from)add(m.text);else if(!peer)$('err').textContent='رسالة جديدة من '+f.name;return}
  if(m.t==='fmr'){const f=D.friends[m.to];if(!m.ok)return add('مش متصل دلوقتي، الرسالة متبعتتش');if(f){f.log.push([m.text,true]);f.at=Date.now();save();if(friend===m.to)add(m.text,true)}return}
  if(friend!==null&&friend!==undefined){if(m.t==='match')out({t:'next'});return}
