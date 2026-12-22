@@ -27,8 +27,8 @@ button{cursor:pointer;font-weight:600}button:active{transform:scale(.96)}
 <section id="home"><h1>Meet With Me</h1><p id="count" style="text-align:center"></p>
 <div class="row"><button data-g="ولد" aria-pressed="false">أنا ولد</button><button data-g="بنت" aria-pressed="false">أنا بنت</button></div><br>
 <div class="row"><select id="country" aria-label="البلد"></select></div>
-<p><label><input type="checkbox" id="adult"> عندي 18 سنة أو أكتر وموافق على <a href="terms.html" target="_blank">الشروط والخصوصية</a></label></p>
-<div class="row"><button class="on" id="start">ابدأ الشات</button></div><p id="err" role="alert"></p>
+
+<div class="row"><button class="on" id="start">ابدأ الشات</button></div><p style="text-align:center;font-size:.9rem">بضغطك على "ابدأ الشات" انت بتقر إن سنك 18 أو أكتر وبتوافق على <a href="terms.html" target="_blank">الشروط والخصوصية</a></p><p id="err" role="alert"></p>
 <div id="list"></div></section>
 <div class="row" id="head" hidden><div id="who"></div><div class="row" id="tools"><button id="keep" aria-label="خلينا على تواصل">🤝</button><button id="report" aria-label="تبليغ وحظر">🚩</button></div></div>
 <div class="row" id="tabs" hidden><button data-t="chat" class="on">💬 الشات</button><button data-t="f">👥 الأصحاب</button><button data-t="h">🕘 السجل</button></div>
@@ -69,7 +69,7 @@ function open(title,log,fid){stopRec(false);friend=fid;setTimeout(icon);view(fid
 function home(){friend=null;view(['home']);const L=$('list');L.textContent='';
  for(const [id,f] of Object.entries(D.friends)){const r=el('div','',L);r.className='row';el('button','💬 '+f.name,r,()=>{connect(()=>open(f.name,f.log,id))});el('button','حذف',r,()=>{delete D.friends[id];save();home()}).style.flex='0'}
  D.chats.slice(-10).reverse().forEach(c=>el('button','🕘 '+c.name,L,()=>open(c.name,c.log)))}
-function connect(then){if(!gender||!$('adult').checked)return $('err').textContent='اختار جنسك ووافق على الشروط الأول';
+function connect(then){if(!gender)return $('err').textContent='اختار جنسك الأول';
  if(ws&&ws.readyState===1)ws.close();
  ws=new WebSocket(location.origin.replace('http','ws')+'/ws');ws.onmessage=on;ws.onclose=e=>{if(e.target!==ws)return;stopRec(false);peer=G=null;$('game').hidden=true;$('who').textContent='الاتصال اتقطع، بنرجّعه...';setTimeout(()=>{if(ws===e.target)connect(()=>{if(friend)$('who').textContent=D.friends[friend]?.name||''})},2000)};
  ws.onopen=()=>{out({t:'start',gender,country:$('country').value,adult:true,secret:D.secret,blocked:D.blocked});then()}}
