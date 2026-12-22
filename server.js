@@ -27,4 +27,5 @@ wss.on('connection',s=>{let last=0;
    for(const a of[s,p])send(a,{t:'kept',id:a.peer.id,key});}
  });
  s.on('close',()=>{leave(s);if(online.get(s.id)===s)online.delete(s.id)});});
+setInterval(()=>{for(const c of wss.clients)send(c,{t:'n',n:wss.clients.size})},5000);
 server.listen(process.env.PORT||3000,()=>console.log('running'));
