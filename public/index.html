@@ -64,7 +64,7 @@ function tab(t){document.querySelectorAll('[data-t]').forEach(b=>b.className=b.d
  if(!c&&!P.childElementCount)el('p','لسه مفيش حاجة هنا',P)}
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 const talk=()=>{view(['head','tabs','log','tools','form']);tab('chat')};
-function reset(t){stopRec(false);playing?.pause();$('games').hidden=true;peer=chat=G=null;$('who').textContent=t;$('log').textContent=''; $('game').hidden=true}
+function reset(t){calm();stopRec(false);playing?.pause();$('games').hidden=true;peer=chat=G=null;$('who').textContent=t;$('log').textContent=''; $('game').hidden=true}
 function open(title,log,fid){stopRec(false);friend=fid;setTimeout(icon);view(fid?['head','log','form','back']:['head','log','back']);$('who').textContent=title;$('log').textContent='';log.forEach(x=>add(x[0],x[1]))}
 function home(){friend=null;view(['home']);const L=$('list');L.textContent='';
  for(const [id,f] of Object.entries(D.friends)){const r=el('div','',L);r.className='row';el('button','💬 '+f.name,r,()=>{connect(()=>open(f.name,f.log,id))});el('button','حذف',r,()=>{delete D.friends[id];save();home()}).style.flex='0'}
@@ -75,7 +75,7 @@ function connect(then){if(!gender||!$('adult').checked)return $('err').textConte
  ws.onopen=()=>{out({t:'start',gender,country:$('country').value,adult:true,secret:D.secret,blocked:D.blocked});then()}}
 let waitingView=false;
 function on(e){const m=JSON.parse(e.data);
- if(m.t==='n'){$('count').textContent='🟢 متصل دلوقتي: '+m.n;$('next').textContent='التالي';$('text').placeholder='اكتب حاجة... (🟢 '+m.n+')';return}
+ if(m.t==='n'){$('count').textContent='🟢 متصل دلوقتي: '+m.n;$('text').placeholder='اكتب حاجة... (🟢 '+m.n+')';return}
  if(m.t==='fm'){const f=D.friends[m.from];if(!f||f.key!==m.key)return;f.log.push([m.text,false]);f.at=Date.now();save();if(friend===m.from)add(m.text);else if(!peer)$('err').textContent='رسالة جديدة من '+f.name;return}
  if(m.t==='fmr'){const f=D.friends[m.to];if(!m.ok)return sys('مش متصل دلوقتي، الرسالة متبعتتش');if(f){f.log.push([m.text,true]);f.at=Date.now();save();if(friend===m.to)add(m.text,true)}return}
  if(friend!==null&&friend!==undefined){if(m.t==='match')out({t:'next'});return}
@@ -105,7 +105,9 @@ function draw(){const B=$('game');B.textContent='';
 document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(peer){$('games').hidden=true;act('new',{n:b.dataset.n,q:Math.random()*Q.length|0})}});
 $('start').onclick=()=>{friend=null;connect(()=>{})};
 $('gbtn').onclick=()=>{$('games').hidden=!$('games').hidden};
-$('next').onclick=()=>out({t:'next'});
+let sure=null;
+const calm=()=>{clearTimeout(sure);sure=null;$('next').textContent='التالي';$('next').className=''};
+$('next').onclick=()=>{if(!sure){$('next').textContent='متأكد؟';$('next').className='on';sure=setTimeout(calm,3000);return}calm();out({t:'next'})};
 $('keep').onclick=()=>{if(peer){out({t:'keep'});sys('طلبك اتبعت')}};
 $('report').onclick=()=>{if(peer){D.blocked.push(peer.id);delete D.friends[peer.id];save();out({t:'report'})}};
 let rec=null,playing=null;
