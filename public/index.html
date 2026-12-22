@@ -1,48 +1,87 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>Meet With Me</title>
 <style>
-:root{--bg:#eef0ff;--ink:#1d1a4a;--card:#fff;--a:#4b3df0;--b:#ffd23f;color-scheme:light}
+:root{--bg:#eef0ff;--ink:#1d1a4a;--card:#fff;--a:#4b3df0;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#141233;--ink:#eef0ff;--card:#221f4d;color-scheme:dark}}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:17px system-ui,sans-serif}
-main{max-width:520px;height:100%;margin:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-[hidden]{display:none!important}h1{font-size:3rem;margin:24px 0 0;direction:ltr;text-align:center}
-button,select,input{font:inherit;padding:12px;border-radius:12px;border:2px solid var(--a);background:var(--card);color:var(--ink)}
-button{cursor:pointer}.main,[aria-pressed=true]{background:var(--a);color:#fff}
-.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
-#who{background:var(--b);color:#1d1a4a;border-radius:12px;padding:10px;text-align:center;font-weight:700}
-#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
-#log p{margin:0;padding:8px 14px;border-radius:16px;background:var(--card);align-self:flex-end;max-width:85%;overflow-wrap:anywhere}
-#log p.me{align-self:flex-start;background:var(--a);color:#fff}
-#grid{display:grid;grid-template-columns:repeat(3,56px);gap:4px;justify-content:center}#grid button{height:56px;padding:0}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:520px;height:100%;margin:auto;padding:12px;display:flex;flex-direction:column;gap:8px}[hidden]{display:none!important}
+h1{direction:ltr;text-align:center}button,select,input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--a);background:var(--card);color:var(--ink)}
+.on,[aria-pressed=true],#log p.me{background:var(--a);color:#fff}.row{display:flex;gap:6px}.row>*{flex:1;min-width:0}a{color:inherit}
+#who{background:#ffd23f;color:#1d1a4a;border-radius:12px;padding:8px;text-align:center;font-weight:700}
+#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:80px}
+#log p{margin:0;padding:8px 14px;border-radius:16px;background:var(--card);align-self:flex-end;max-width:85%;overflow-wrap:anywhere}#log p.me{align-self:flex-start}
+#game{display:grid;gap:4px;justify-content:center}#game button{height:44px;padding:0}#list{display:flex;flex-direction:column;gap:6px;overflow:auto}
 </style></head><body><main>
-<section id="home"><h1>Meet With Me</h1><p style="text-align:center">اتكلم مع حد جديد من غير حساب</p>
+<section id="home"><h1>Meet With Me</h1>
 <div class="row"><button data-g="ولد" aria-pressed="false">أنا ولد</button><button data-g="بنت" aria-pressed="false">أنا بنت</button></div><br>
 <div class="row"><select id="country" aria-label="البلد"></select></div>
-<p><label><input type="checkbox" id="adult"> عندي 18 سنة أو أكتر</label></p>
-<div class="row"><button class="main" id="start">ابدأ الشات</button></div><p id="err" role="alert"></p></section>
-<div id="who" hidden></div><div id="log" hidden aria-live="polite"></div>
-<div id="grid" hidden></div>
-<div class="row" id="tools" hidden><button id="next">التالي</button><button id="game">لعبة XO</button><button id="report">تبليغ وحظر</button></div>
-<form class="row" id="form" hidden><input id="text" maxlength="500" placeholder="اكتب رسالة" autocomplete="off" style="flex:4"><button class="main">ابعت</button></form>
+<p><label><input type="checkbox" id="adult"> عندي 18 سنة أو أكتر وموافق على <a href="terms.html" target="_blank">الشروط والخصوصية</a></label></p>
+<div class="row"><button class="on" id="start">ابدأ الشات</button></div><p id="err" role="alert"></p>
+<div id="list"></div></section>
+<div id="who" hidden></div><div id="log" hidden aria-live="polite"></div><div id="game" hidden></div>
+<div class="row" id="tools" hidden><button id="next">التالي</button><button id="keep">خلينا على تواصل</button><button id="report">تبليغ</button></div>
+<div class="row" id="games" hidden><button data-n="xo">XO</button><button data-n="c4">4 في صف</button><button data-n="rps">حجرة ورقة</button><button data-n="wyr">تختار إيه</button></div>
+<form class="row" id="form" hidden><input id="text" maxlength="500" placeholder="اكتب رسالة" autocomplete="off" style="flex:4"><button class="on">ابعت</button></form>
+<button id="back" hidden>رجوع</button>
 </main><script>
-const $=id=>document.getElementById(id);let ws,gender,mark,chat=false;
-'مصر السعودية الإمارات المغرب الجزائر العراق الأردن سوريا لبنان فلسطين السودان ليبيا تونس اليمن الكويت قطر البحرين عمان'.split(' ').concat('بلد تانية').forEach(c=>$('country').add(new Option(c)));
+const $=id=>document.getElementById(id),DAY=864e5,now=Date.now();
+const C={EG:'مصر',SA:'السعودية',AE:'الإمارات',MA:'المغرب',DZ:'الجزائر',IQ:'العراق',JO:'الأردن',SY:'سوريا',LB:'لبنان',PS:'فلسطين',SD:'السودان',LY:'ليبيا',TN:'تونس',YE:'اليمن',KW:'الكويت',QA:'قطر',BH:'البحرين',OM:'عمان',UN:'بلد تانية'};
+const flag=c=>c==='UN'?'🌍':String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt()));
+let D={};try{D=JSON.parse(localStorage.mwm)||{}}catch{}
+D.secret=D.secret||[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
+D.blocked=D.blocked||[];D.friends=D.friends||{};D.chats=(D.chats||[]).filter(c=>now-c.at<7*DAY);
+for(const k in D.friends)if(now-D.friends[k].at>30*DAY)delete D.friends[k];
+const save=()=>{try{localStorage.mwm=JSON.stringify(D)}catch{}};save();
+let ws,gender,peer,chat,friend,G;
+for(const k in C)$('country').add(new Option(flag(k)+' '+C[k],k));
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gender=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-const out=m=>ws.readyState===1&&ws.send(JSON.stringify(m));
-function add(t,me){const p=document.createElement('p');p.textContent=t;p.dir='auto';if(me)p.className='me';$('log').append(p);$('log').scrollTop=1e9}
-const cells=[...Array(9)].map((_,i)=>{const b=document.createElement('button');b.onclick=()=>out({t:'move',i});$('grid').append(b);return b});
-function reset(t){chat=false;$('who').textContent=t;$('log').textContent='';$('grid').hidden=true;cells.forEach(c=>c.textContent='')}
-$('start').onclick=()=>{if(!gender||!$('adult').checked)return $('err').textContent='اختار جنسك وأكد إن سنك 18 أو أكتر';
- ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
- ws.onopen=()=>{['who','log','tools','form'].forEach(i=>$(i).hidden=false);$('home').hidden=true;out({t:'start',gender,country:$('country').value,adult:true})};
- ws.onclose=()=>{reset('الاتصال اتقطع، حدّث الصفحة')};
- ws.onmessage=e=>{const m=JSON.parse(e.data);
-  if(m.t==='wait')reset('بندوّر على حد...');
-  if(m.t==='match'){reset(m.gender+' من '+m.country);chat=true;mark=m.mark}
-  if(m.t==='left'){reset('الطرف التاني مشي، دوس التالي')}
-  if(m.t==='msg')add(m.text);
-  if(m.t==='board'){$('grid').hidden=false;m.b.forEach((v,i)=>cells[i].textContent=v);
-   if(m.won)add(m.won===mark?'كسبت الدور':'خسرت الدور');if(m.draw)add('تعادل')}}};
-$('next').onclick=()=>out({t:'next'});$('report').onclick=()=>out({t:'report'});
-$('game').onclick=()=>{if(chat)$('grid').hidden=!$('grid').hidden};
-$('form').onsubmit=e=>{e.preventDefault();const t=$('text').value.trim();if(t&&chat){out({t:'msg',text:t});add(t,true);$('text').value=''}};
+const out=m=>ws&&ws.readyState===1&&ws.send(JSON.stringify(m));
+const el=(tag,t,parent,fn)=>{const e=document.createElement(tag);e.textContent=t;if(fn)e.onclick=fn;parent.append(e);return e};
+function add(t,me){const p=el('p',t,$('log'));p.dir='auto';if(me)p.className='me';$('log').scrollTop=1e9}
+function line(t,me){add(t,me);if(chat){chat.log.push([t,me]);if(!D.chats.includes(chat))D.chats.push(chat);save()}}
+function view(ids){['home','who','log','game','tools','games','form','back'].forEach(i=>$(i).hidden=!ids.includes(i))}
+const talk=()=>view(['who','log','tools','games','form']);
+function reset(t){peer=chat=G=null;$('who').textContent=t;$('log').textContent=''; $('game').hidden=true}
+function open(title,log,fid){friend=fid;view(fid?['who','log','form','back']:['who','log','back']);$('who').textContent=title;$('log').textContent='';log.forEach(x=>add(x[0],x[1]))}
+function home(){friend=null;view(['home']);const L=$('list');L.textContent='';
+ for(const [id,f] of Object.entries(D.friends)){const r=el('div','',L);r.className='row';el('button','💬 '+f.name,r,()=>{connect(()=>open(f.name,f.log,id))});el('button','حذف',r,()=>{delete D.friends[id];save();home()}).style.flex='0'}
+ D.chats.slice(-10).reverse().forEach(c=>el('button','🕘 '+c.name,L,()=>open(c.name,c.log)))}
+function connect(then){if(!gender||!$('adult').checked)return $('err').textContent='اختار جنسك ووافق على الشروط الأول';
+ if(ws&&ws.readyState===1)ws.close();
+ ws=new WebSocket(location.origin.replace('http','ws'));ws.onmessage=on;ws.onclose=e=>{if(e.target===ws)$('who').textContent='الاتصال اتقطع، حدّث الصفحة'};
+ ws.onopen=()=>{out({t:'start',gender,country:$('country').value,adult:true,secret:D.secret,blocked:D.blocked});then()}}
+let waitingView=false;
+function on(e){const m=JSON.parse(e.data);
+ if(m.t==='fm'){const f=D.friends[m.from];if(!f||f.key!==m.key)return;f.log.push([m.text,false]);f.at=Date.now();save();if(friend===m.from)add(m.text);else if(!peer)$('err').textContent='رسالة جديدة من '+f.name;return}
+ if(m.t==='fmr'){const f=D.friends[m.to];if(!m.ok)return add('مش متصل دلوقتي، الرسالة متبعتتش');if(f){f.log.push([m.text,true]);f.at=Date.now();save();if(friend===m.to)add(m.text,true)}return}
+ if(friend!==null&&friend!==undefined){if(m.t==='match')out({t:'next'});return}
+ if(m.t==='wait'){reset('بندوّر على حد...');talk()}
+ if(m.t==='match'){reset(m.gender+' من '+flag(m.country)+' '+C[m.country]);talk();peer={id:m.id,name:$('who').textContent};chat={at:Date.now(),name:peer.name,log:[]}}
+ if(m.t==='left'){peer=G=null;$('game').hidden=true;add('الطرف التاني مشي، دوس التالي')}
+ if(m.t==='msg')line(m.text,false);
+ if(m.t==='asked')add('عايز تفضلوا على تواصل؟ دوس "خلينا على تواصل"');
+ if(m.t==='kept'&&peer){D.friends[m.id]={key:m.key,name:peer.name,at:Date.now(),log:chat.log.slice()};save();add('بقيتوا على تواصل، هتلاقيه في الصفحة الرئيسية')}
+ if(m.t==='g')game(m.k,m.v,false)}
+const Q=[['تسافر للماضي','تسافر للمستقبل'],['البحر','الجبل'],['تبقى غني','تبقى مشهور'],['تقرا الأفكار','تطير'],['شتا طول السنة','صيف طول السنة']];
+function game(k,v,me){const B=$('game');
+ if(k==='new'){G={n:v.n,turn:me,mine:me?'❌':'⭕',b:Array(v.n==='c4'?42:9).fill(''),q:v.q,pick:{}};B.hidden=false;return draw()}
+ if(!G)return;
+ if(k==='move'){let i=v;const w=G.n==='c4'?7:3,need=w===7?4:3;if(me!==G.turn||!Number.isInteger(i))return;
+  if(w===7){i=35+i%7;while(i>=0&&G.b[i])i-=7}if(G.b[i]!=='')return;const s=me?G.mine:G.mine==='❌'?'⭕':'❌';G.b[i]=s;G.turn=!me;
+  const won=[[1,0],[0,1],[1,1],[1,-1]].some(([dx,dy])=>{let c=1;for(const d of[1,-1])for(let x=i%w+dx*d,y=(i/w|0)+dy*d;x>=0&&x<w&&y>=0&&G.b[y*w+x]===s;x+=dx*d,y+=dy*d)c++;return c>=need});
+  draw();if(won||!G.b.includes('')){add(won?(me?'كسبت 🎉':'خسرت'):'تعادل');G=null}return}
+ if(k==='pick'){G.pick[me?'me':'him']=v;const a=G.pick.me,b=G.pick.him;draw();
+  if(a!==undefined&&b!==undefined){const o=G.n==='rps'?['✊','✋','✌️']:Q[G.q];add('انت: '+o[a]+' / هو: '+o[b]);if(G.n==='rps')add(a===b?'تعادل':(a-b+3)%3===1?'كسبت 🎉':'خسرت');else add(a===b?'اتفقتوا 🤝':'اختلفتوا');G=null;B.hidden=true}}}
+function act(k,v){out({t:'g',k,v});game(k,v,true)}
+function draw(){const B=$('game');B.textContent='';
+ if(G.n==='xo'||G.n==='c4'){const w=G.n==='c4'?7:3;B.style.gridTemplateColumns=`repeat(${w},44px)`;G.b.forEach((s,i)=>el('button',s,B,()=>act('move',i)))}
+ else{const o=G.n==='rps'?['✊','✋','✌️']:Q[G.q]||[];B.style.gridTemplateColumns=`repeat(${o.length},auto)`;o.forEach((t,i)=>el('button',t,B,()=>{if(G.pick.me===undefined)act('pick',i)}).className=G.pick.me===i?'on':'')}}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(peer)act('new',{n:b.dataset.n,q:Math.random()*Q.length|0})});
+$('start').onclick=()=>{friend=null;connect(()=>{})};
+$('next').onclick=()=>out({t:'next'});
+$('keep').onclick=()=>{if(peer){out({t:'keep'});add('طلبك اتبعت')}};
+$('report').onclick=()=>{if(peer){D.blocked.push(peer.id);delete D.friends[peer.id];save();out({t:'report'})}};
+$('form').onsubmit=e=>{e.preventDefault();const t=$('text').value.trim();if(!t)return;
+ if(friend)out({t:'fm',to:friend,key:D.friends[friend].key,text:t});else if(peer){out({t:'msg',text:t});line(t,true)}else return;$('text').value=''};
+$('back').onclick=()=>{if(ws)ws.close();ws=null;home()};
+home();
 </script></body></html>
