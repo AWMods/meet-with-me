@@ -19,7 +19,7 @@ export class Lobby extends DurableObject{
   ws.addEventListener('close',()=>this.drop(s));ws.addEventListener('error',()=>this.drop(s));
   return new Response(null,{status:101,webSocket:client})}
  async message(s,raw){
-  if(typeof raw!=='string'||raw.length>16384)return;let m;try{m=JSON.parse(raw)}catch{return}if(!m)return;
+  if(typeof raw!=='string'||raw.length>400000)return;let m;try{m=JSON.parse(raw)}catch{return}if(!m)return;
   if(m.t==='start'){if(!G.includes(m.gender)||!C.includes(m.country)||m.adult!==true||typeof m.secret!=='string'||m.secret.length<20)return;
    const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(m.secret));
    s.id=[...new Uint8Array(h)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -31,6 +31,7 @@ export class Lobby extends DurableObject{
   if(!p)return;
   if(m.t==='report'){s.blocked.add(p.id);console.log('report',p.id);return this.find(s)}
   if(m.t==='msg')return this.send(p,{t:'msg',text});
+  if(m.t==='voice'){if(typeof m.a==='string'&&m.a.startsWith('data:audio/'))this.send(p,{t:'voice',a:m.a,d:Math.min(+m.d||0,60)});return}
   if(m.t==='g')return this.send(p,{t:'g',k:m.k,v:m.v});
   if(m.t==='keep'){s.keep=true;if(!p.keep)return this.send(p,{t:'asked'});
    const key=crypto.randomUUID();for(const a of[s,p])this.send(a,{t:'kept',id:a.peer.id,key})}}
