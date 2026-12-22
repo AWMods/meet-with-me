@@ -1,0 +1,48 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>Meet With Me</title>
+<style>
+:root{--bg:#eef0ff;--ink:#1d1a4a;--card:#fff;--a:#4b3df0;--b:#ffd23f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#141233;--ink:#eef0ff;--card:#221f4d;color-scheme:dark}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:17px system-ui,sans-serif}
+main{max-width:520px;height:100%;margin:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+[hidden]{display:none!important}h1{font-size:3rem;margin:24px 0 0;direction:ltr;text-align:center}
+button,select,input{font:inherit;padding:12px;border-radius:12px;border:2px solid var(--a);background:var(--card);color:var(--ink)}
+button{cursor:pointer}.main,[aria-pressed=true]{background:var(--a);color:#fff}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+#who{background:var(--b);color:#1d1a4a;border-radius:12px;padding:10px;text-align:center;font-weight:700}
+#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+#log p{margin:0;padding:8px 14px;border-radius:16px;background:var(--card);align-self:flex-end;max-width:85%;overflow-wrap:anywhere}
+#log p.me{align-self:flex-start;background:var(--a);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(3,56px);gap:4px;justify-content:center}#grid button{height:56px;padding:0}
+</style></head><body><main>
+<section id="home"><h1>Meet With Me</h1><p style="text-align:center">اتكلم مع حد جديد من غير حساب</p>
+<div class="row"><button data-g="ولد" aria-pressed="false">أنا ولد</button><button data-g="بنت" aria-pressed="false">أنا بنت</button></div><br>
+<div class="row"><select id="country" aria-label="البلد"></select></div>
+<p><label><input type="checkbox" id="adult"> عندي 18 سنة أو أكتر</label></p>
+<div class="row"><button class="main" id="start">ابدأ الشات</button></div><p id="err" role="alert"></p></section>
+<div id="who" hidden></div><div id="log" hidden aria-live="polite"></div>
+<div id="grid" hidden></div>
+<div class="row" id="tools" hidden><button id="next">التالي</button><button id="game">لعبة XO</button><button id="report">تبليغ وحظر</button></div>
+<form class="row" id="form" hidden><input id="text" maxlength="500" placeholder="اكتب رسالة" autocomplete="off" style="flex:4"><button class="main">ابعت</button></form>
+</main><script>
+const $=id=>document.getElementById(id);let ws,gender,mark,chat=false;
+'مصر السعودية الإمارات المغرب الجزائر العراق الأردن سوريا لبنان فلسطين السودان ليبيا تونس اليمن الكويت قطر البحرين عمان'.split(' ').concat('بلد تانية').forEach(c=>$('country').add(new Option(c)));
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gender=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const out=m=>ws.readyState===1&&ws.send(JSON.stringify(m));
+function add(t,me){const p=document.createElement('p');p.textContent=t;p.dir='auto';if(me)p.className='me';$('log').append(p);$('log').scrollTop=1e9}
+const cells=[...Array(9)].map((_,i)=>{const b=document.createElement('button');b.onclick=()=>out({t:'move',i});$('grid').append(b);return b});
+function reset(t){chat=false;$('who').textContent=t;$('log').textContent='';$('grid').hidden=true;cells.forEach(c=>c.textContent='')}
+$('start').onclick=()=>{if(!gender||!$('adult').checked)return $('err').textContent='اختار جنسك وأكد إن سنك 18 أو أكتر';
+ ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
+ ws.onopen=()=>{['who','log','tools','form'].forEach(i=>$(i).hidden=false);$('home').hidden=true;out({t:'start',gender,country:$('country').value,adult:true})};
+ ws.onclose=()=>{reset('الاتصال اتقطع، حدّث الصفحة')};
+ ws.onmessage=e=>{const m=JSON.parse(e.data);
+  if(m.t==='wait')reset('بندوّر على حد...');
+  if(m.t==='match'){reset(m.gender+' من '+m.country);chat=true;mark=m.mark}
+  if(m.t==='left'){reset('الطرف التاني مشي، دوس التالي')}
+  if(m.t==='msg')add(m.text);
+  if(m.t==='board'){$('grid').hidden=false;m.b.forEach((v,i)=>cells[i].textContent=v);
+   if(m.won)add(m.won===mark?'كسبت الدور':'خسرت الدور');if(m.draw)add('تعادل')}}};
+$('next').onclick=()=>out({t:'next'});$('report').onclick=()=>out({t:'report'});
+$('game').onclick=()=>{if(chat)$('grid').hidden=!$('grid').hidden};
+$('form').onsubmit=e=>{e.preventDefault();const t=$('text').value.trim();if(t&&chat){out({t:'msg',text:t});add(t,true);$('text').value=''}};
+</script></body></html>
