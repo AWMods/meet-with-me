@@ -1,5 +1,5 @@
 import {DurableObject} from 'cloudflare:workers';
-const G=['ولد','بنت'],C='EG SA AE MA DZ IQ JO SY LB PS SD LY TN YE KW QA BH OM UN'.split(' ');
+const G=['ولد','بنت'];
 export class Lobby extends DurableObject{
  all=new Set();waiting=[];online=new Map();timer=null;
  send(c,m){try{c&&c.ws.send(JSON.stringify(m))}catch{}}
@@ -13,17 +13,17 @@ export class Lobby extends DurableObject{
  async fetch(req){
   if(req.headers.get('Upgrade')!=='websocket')return new Response('websocket only',{status:426});
   const [client,ws]=Object.values(new WebSocketPair());ws.accept();
-  const s={ws,last:0};this.all.add(s);
+  const cc=req.cf?.country;const s={ws,last:0,country:/^[A-Z]{2}$/.test(cc)&&cc!=='XX'?cc:'UN'};this.all.add(s);
   this.timer??=setInterval(()=>{for(const c of this.all)this.send(c,{t:'n',n:this.all.size})},5000);
   ws.addEventListener('message',e=>this.message(s,e.data).catch(console.error));
   ws.addEventListener('close',()=>this.drop(s));ws.addEventListener('error',()=>this.drop(s));
   return new Response(null,{status:101,webSocket:client})}
  async message(s,raw){
   if(typeof raw!=='string'||raw.length>400000)return;let m;try{m=JSON.parse(raw)}catch{return}if(!m)return;
-  if(m.t==='start'){if(!G.includes(m.gender)||!C.includes(m.country)||m.adult!==true||typeof m.secret!=='string'||m.secret.length<20)return;
+  if(m.t==='start'){if(!G.includes(m.gender)||m.adult!==true||typeof m.secret!=='string'||m.secret.length<20)return;
    const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(m.secret));
    s.id=[...new Uint8Array(h)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
-   s.gender=m.gender;s.country=m.country;s.blocked=new Set(Array.isArray(m.blocked)?m.blocked:[]);this.online.set(s.id,s);return this.find(s)}
+   s.gender=m.gender;s.blocked=new Set(Array.isArray(m.blocked)?m.blocked:[]);this.online.set(s.id,s);return this.find(s)}
   if(!s.id||Date.now()-s.last<150)return;s.last=Date.now();const p=s.peer,text=String(m.text).slice(0,500);
   if(m.t==='fm'){const f=this.online.get(m.to),ok=!!f&&!f.blocked.has(s.id);
    if(ok)this.send(f,{t:'fm',from:s.id,key:m.key,text});return this.send(s,{t:'fmr',ok,to:m.to,text})}
