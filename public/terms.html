@@ -24,7 +24,7 @@ button{background:#4b3df0;font-weight:700;cursor:pointer;transition:transform .1
 </main><script>
 f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;s.textContent='بيتبعت...';
  try{const d=Object.fromEntries(new FormData(f));d._subject='مشكلة في Meet With Me';
-  const r=await fetch('https://formsubmit.co/ajax/k_iidoo_200@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+  const r=await fetch('https://formsubmit.co/ajax/kiidoo200@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
   const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;f.reset();s.textContent='✅ رسالتك وصلت'}
  catch{s.textContent='متبعتتش، جرّب تاني بعد شوية'}b.disabled=false};
 </script></body></html>
