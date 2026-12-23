@@ -1,137 +1,30 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>Meet With Me</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الشروط والخصوصية | Meet With Me</title>
 <style>
-:root{--bg:#eef0ff;--ink:#1d1a4a;--card:#fff;--a:#4b3df0;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#141233;--ink:#eef0ff;--card:#221f4d;color-scheme:dark}}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
-main{max-width:520px;height:100%;margin:auto;padding:12px;display:flex;flex-direction:column;gap:8px}[hidden]{display:none!important}
-h1{direction:ltr;text-align:center}button,select,input{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--a);background:var(--card);color:var(--ink)}
-.on,[aria-pressed=true],#log p.me{background:var(--a);color:#fff}.row{display:flex;gap:6px}.row>*{flex:1;min-width:0}a{color:inherit}
-#who{background:#ffd23f;color:#1d1a4a;border-radius:12px;padding:8px;text-align:center;font-weight:700}
-#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:80px}
-#log p{margin:0;padding:8px 14px;border-radius:16px;background:var(--card);align-self:flex-end;max-width:85%;overflow-wrap:anywhere}#log p.me{align-self:flex-start}
-#game{display:grid;gap:4px;justify-content:center}#game button{height:44px;padding:0}#list{display:flex;flex-direction:column;gap:6px;overflow:auto}
-h1{font-size:2.6rem;color:var(--a);margin:20px 0}
-button{cursor:pointer;font-weight:600}button:active{transform:scale(.96)}
-#home{overflow:auto}#tools button,#games button{white-space:nowrap}
-#games{display:grid;grid-template-columns:1fr 1fr;background:var(--card);padding:8px;border-radius:16px}
-#game{background:var(--card);padding:8px;border-radius:16px}
-#log p{border-end-start-radius:4px}#start{padding:14px;font-size:1.15rem}#head{align-items:center}#who{min-width:0}#tabs button{padding:8px 2px}
-#form>*{flex:0 0 auto}#form input{flex:1;min-width:0}
-#panel{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
-#log .op{display:flex;flex-direction:column;gap:6px;margin:auto;text-align:center}html,body{overflow:hidden;width:100%}main{width:100%;min-width:0}
-#head>#tools{flex:0 0 auto}#head>#who{flex:1}#form button{padding:10px 12px}#log .vn{display:flex;align-items:center;gap:8px;direction:ltr;width:85%}
-.vn button{padding:6px 10px;flex:0 0 auto}.vn i{flex:1;height:6px;border-radius:3px;background:#8885;overflow:hidden}
-.vn i b{display:block;height:100%;width:0;background:#ffd23f}#log p.sys{align-self:center;background:none;opacity:.7;font-size:.85rem;padding:2px 8px;text-align:center}
-#head button,#tabs button,#form button{border-color:transparent}#form input{border-radius:24px}#send{border-radius:50%;min-width:48px}
-#game{gap:8px}#game small{grid-column:1/-1;text-align:center;opacity:.8}#game .opt{height:auto;min-height:52px;padding:10px 6px}#home{margin:auto 0;max-height:100%;text-align:center}#home h1{margin:0 0 24px}#home #start{margin-top:14px}#home p{line-height:1.7}</style></head><body><main>
-<section id="home"><h1>Meet With Me</h1><p id="count" style="text-align:center"></p>
-<div class="row"><button data-g="ولد" aria-pressed="false">أنا ولد</button><button data-g="بنت" aria-pressed="false">أنا بنت</button></div>
-
-<div class="row"><button class="on" id="start">ابدأ الشات</button></div><p style="text-align:center;font-size:.9rem">بضغطك على "ابدأ الشات" انت بتقر إن سنك 18 أو أكتر وبتوافق على <a href="terms.html" target="_blank">الشروط والخصوصية</a></p><p id="err" role="alert"></p>
-<div id="list"></div></section>
-<div class="row" id="head" hidden><div id="who"></div><div class="row" id="tools"><button id="keep" aria-label="خلينا على تواصل">🤝</button><button id="report" aria-label="تبليغ وحظر">🚩</button></div></div>
-<div class="row" id="tabs" hidden><button data-t="chat" class="on">💬 الشات</button><button data-t="f">👥 الأصحاب</button><button data-t="h">🕘 السجل</button></div>
-<div id="panel" hidden></div><div id="log" hidden aria-live="polite"></div><div id="game" hidden></div>
-<div class="row" id="games" hidden><button data-n="xo">XO</button><button data-n="c4">4 في صف</button><button data-n="rps">حجرة ورقة</button><button data-n="wyr">تختار إيه</button></div>
-<form class="row" id="form" hidden><button type="button" id="next">التالي</button><button type="button" id="gbtn" aria-label="الألعاب">🎮</button><input id="text" maxlength="500" placeholder="اكتب حاجة..." autocomplete="off"><button type="button" id="cancel" aria-label="إلغاء التسجيل" hidden>✖</button><button class="on" id="send" aria-label="ابعت أو سجّل">🎤</button></form>
-<button id="back" hidden>رجوع</button>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.8 system-ui,sans-serif;color:#eef0ff;background:linear-gradient(135deg,#141233,#2b1b63,#141233);background-size:300% 300%;animation:bg 14s ease infinite;min-height:100vh}
+main{max-width:600px;margin:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+h1{margin:10px 0 0;text-align:center;font-size:2rem;color:#ffd23f}h2{margin:0 0 6px;font-size:1.2rem;color:#ffd23f}p{margin:0}
+section{background:#ffffff12;border:1px solid #ffffff22;border-radius:20px;padding:18px;animation:up .7s both}
+section:nth-of-type(2){animation-delay:.12s}section:nth-of-type(3){animation-delay:.24s}section:nth-of-type(4){animation-delay:.36s}
+a{color:#ffd23f;text-align:center}
+input,textarea,button{font:inherit;width:100%;border-radius:14px;border:2px solid #4b3df0;padding:12px;margin-top:10px;background:#141233;color:#fff}
+button{background:#4b3df0;font-weight:700;cursor:pointer;transition:transform .15s}button:active{transform:scale(.96)}
+@keyframes bg{50%{background-position:100% 100%}}@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>الشروط والخصوصية</h1>
+<section><h2>📜 الشروط</h2><p>الموقع للي عندهم 18 سنة أو أكتر فقط. ممنوع الإساءة والتحرش والمحتوى الجنسي والنصب. متشاركش بياناتك الشخصية.</p></section>
+<section><h2>⚖️ المسئولية</h2><p>المستخدم هو المسئول عن كل ما يكتبه أو يسجله أو يشاركه. صاحب الموقع لا يراجع المحادثات مسبقًا ولا يضمن هوية أي مستخدم أو سنه، ولا يتحمل، في الحدود التي يسمح بها القانون، مسئولية ما يصدر عن المستخدمين. لو حصلت إساءة دوس تبليغ.</p></section>
+<section><h2>🔒 الخصوصية</h2><p>بلدك بتتحدد تقريبيًا من عنوان IP وبتظهر للطرف التاني. الرسايل والفويس بيعدوا على السيرفر ومبيتخزنوش عليه، والطرف التاني يقدر يحتفظ بنسخة. سجل الكتابة بيتحفظ على جهازك 7 أيام، ومحادثات الأصحاب بتتشال بعد 30 يوم من غير نشاط. رسالة المشكلة بتتبعت لصاحب الموقع عن طريق خدمة FormSubmit.</p></section>
+<section id="report"><h2>🛠️ عندك مشكلة؟</h2>
+<form id="f"><input name="email" type="email" placeholder="إيميلك لو عايز رد (اختياري)">
+<textarea name="message" rows="4" required maxlength="2000" placeholder="اكتب المشكلة هنا"></textarea>
+<input name="_honey" tabindex="-1" autocomplete="off" hidden><button>إرسال</button></form><p id="s" role="status"></p></section>
+<a href="/">⬅ رجوع للشات</a>
 </main><script>
-const $=id=>document.getElementById(id),DAY=864e5,now=Date.now();
-const names=new Intl.DisplayNames(['ar'],{type:'region'});
-const place=c=>/^[A-Z]{2}$/.test(c)&&c!=='UN'?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt()))+' '+names.of(c):'🌍 بلد غير معروفة';
-let D={};try{D=JSON.parse(localStorage.mwm)||{}}catch{}
-D.secret=D.secret||[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
-D.blocked=D.blocked||[];D.friends=D.friends||{};D.chats=(D.chats||[]).filter(c=>now-c.at<7*DAY);
-for(const k in D.friends)if(now-D.friends[k].at>30*DAY)delete D.friends[k];
-const save=()=>{try{localStorage.mwm=JSON.stringify(D)}catch{}};save();
-let ws,gender,peer,chat,friend,G;
-document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gender=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-const out=m=>ws&&ws.readyState===1&&ws.send(JSON.stringify(m));
-const el=(tag,t,parent,fn)=>{const e=document.createElement(tag);e.textContent=t;if(fn)e.onclick=fn;parent.append(e);return e};
-function sys(t){add(t);$('log').lastChild.className='sys'}
-function add(t,me){$('log').querySelector('.op')?.remove();const p=el('p',t,$('log'));p.dir='auto';if(me)p.className='me';$('log').scrollTop=1e9}
-function line(t,me){add(t,me);if(chat){chat.log.push([t,me]);if(!D.chats.includes(chat))D.chats.push(chat);save()}}
-function view(ids){['home','head','tabs','panel','log','game','tools','games','form','back'].forEach(i=>$(i).hidden=!ids.includes(i));$('next').hidden=$('gbtn').hidden=!ids.includes('tools')}
-const OP=['إيه أكتر مسلسل تحب تعيده؟','قهوة ولا شاي ولا ولا حاجة؟','إيه اللي ضحكك النهارده؟','لو هتسافر بكرة تروح فين؟','إيه أكلتك المفضلة؟','بتسمع إيه اليومين دول؟'];
-function openers(){const d=el('div','محتاج تبدأ كلام؟',$('log'));d.className='op';[...OP].sort(()=>Math.random()-.5).slice(0,3).forEach(q=>el('button',q,d,()=>{if(peer){out({t:'msg',text:q});line(q,true)}}))}
-function tab(t){document.querySelectorAll('[data-t]').forEach(b=>b.className=b.dataset.t===t?'on':'');
- const c=t==='chat';$('log').hidden=$('form').hidden=!c;$('panel').hidden=c;$('game').hidden=!c||!G;$('games').hidden=true;
- const P=$('panel');P.textContent='';
- if(t==='f')for(const [id,f] of Object.entries(D.friends))el('button','💬 '+f.name,P,()=>connect(()=>open(f.name,f.log,id)));
- if(t==='h')D.chats.slice(-10).reverse().forEach(x=>el('button',x.name,P,()=>{P.textContent='';x.log.forEach(m=>el('div',(m[1]?'انت: ':'هو: ')+m[0],P))}));
- if(!c&&!P.childElementCount)el('p','لسه مفيش حاجة هنا',P)}
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
-const talk=()=>{view(['head','tabs','log','tools','form']);tab('chat')};
-function reset(t){calm();stopRec(false);playing?.pause();$('games').hidden=true;peer=chat=G=null;$('who').textContent=t;$('log').textContent=''; $('game').hidden=true}
-function open(title,log,fid){stopRec(false);friend=fid;setTimeout(icon);view(fid?['head','log','form','back']:['head','log','back']);$('who').textContent=title;$('log').textContent='';log.forEach(x=>add(x[0],x[1]))}
-function home(){friend=null;view(['home']);const L=$('list');L.textContent='';
- for(const [id,f] of Object.entries(D.friends)){const r=el('div','',L);r.className='row';el('button','💬 '+f.name,r,()=>{connect(()=>open(f.name,f.log,id))});el('button','حذف',r,()=>{delete D.friends[id];save();home()}).style.flex='0'}
- D.chats.slice(-10).reverse().forEach(c=>el('button','🕘 '+c.name,L,()=>open(c.name,c.log)))}
-function connect(then){if(!gender)return $('err').textContent='اختار جنسك الأول';
- if(ws&&ws.readyState===1)ws.close();
- ws=new WebSocket(location.origin.replace('http','ws')+'/ws');ws.onmessage=on;ws.onclose=e=>{if(e.target!==ws)return;stopRec(false);peer=G=null;$('game').hidden=true;$('who').textContent='الاتصال اتقطع، بنرجّعه...';setTimeout(()=>{if(ws===e.target)connect(()=>{if(friend)$('who').textContent=D.friends[friend]?.name||''})},2000)};
- ws.onopen=()=>{out({t:'start',gender,adult:true,secret:D.secret,blocked:D.blocked});then()}}
-let waitingView=false;
-function on(e){const m=JSON.parse(e.data);
- if(m.t==='n'){$('count').textContent='🟢 متصل دلوقتي: '+m.n;$('text').placeholder='اكتب حاجة... (🟢 '+m.n+')';return}
- if(m.t==='fm'){const f=D.friends[m.from];if(!f||f.key!==m.key)return;f.log.push([m.text,false]);f.at=Date.now();save();if(friend===m.from)add(m.text);else if(!peer)$('err').textContent='رسالة جديدة من '+f.name;return}
- if(m.t==='fmr'){const f=D.friends[m.to];if(!m.ok)return sys('مش متصل دلوقتي، الرسالة متبعتتش');if(f){f.log.push([m.text,true]);f.at=Date.now();save();if(friend===m.to)add(m.text,true)}return}
- if(friend!==null&&friend!==undefined){if(m.t==='match')out({t:'next'});return}
- if(m.t==='wait'){reset('بندوّر على حد...');talk()}
- if(m.t==='match'){reset(m.gender+' من '+place(m.country));talk();peer={id:m.id,name:$('who').textContent};chat={at:Date.now(),name:peer.name,log:[]};openers()}
- if(m.t==='voice'&&peer&&String(m.a).startsWith('data:audio/')){voice(m.a,+m.d||1,false);chat.log.push(['🎤 رسالة صوتية',false]);if(!D.chats.includes(chat))D.chats.push(chat);save()}
- if(m.t==='left'){stopRec(false);peer=G=null;$('game').hidden=true;sys('الطرف التاني مشي، دوس التالي')}
- if(m.t==='msg')line(m.text,false);
- if(m.t==='asked')sys('عايز تفضلوا على تواصل؟ دوس "خلينا على تواصل"');
- if(m.t==='kept'&&peer){D.friends[m.id]={key:m.key,name:peer.name,at:Date.now(),log:chat.log.slice()};save();sys('بقيتوا على تواصل، هتلاقيه في الصفحة الرئيسية')}
- if(m.t==='g')game(m.k,m.v,false)}
-const Q=[['تسافر للماضي','تسافر للمستقبل'],['البحر','الجبل'],['تبقى غني','تبقى مشهور'],['تقرا الأفكار','تطير'],['شتا طول السنة','صيف طول السنة']];
-function game(k,v,me){const B=$('game');
- if(k==='new'){G={n:v.n,turn:me,mine:me?'❌':'⭕',b:Array(v.n==='c4'?42:9).fill(''),q:v.q,pick:{}};B.hidden=false;return draw()}
- if(!G)return;
- if(k==='move'){let i=v;const w=G.n==='c4'?7:3,need=w===7?4:3;if(me!==G.turn||!Number.isInteger(i))return;
-  if(w===7){i=35+i%7;while(i>=0&&G.b[i])i-=7}if(G.b[i]!=='')return;const s=me?G.mine:G.mine==='❌'?'⭕':'❌';G.b[i]=s;G.turn=!me;
-  const won=[[1,0],[0,1],[1,1],[1,-1]].some(([dx,dy])=>{let c=1;for(const d of[1,-1])for(let x=i%w+dx*d,y=(i/w|0)+dy*d;x>=0&&x<w&&y>=0&&G.b[y*w+x]===s;x+=dx*d,y+=dy*d)c++;return c>=need});
-  draw();if(won||!G.b.includes('')){sys(won?(me?'كسبت 🎉':'خسرت'):'تعادل');G=null}return}
- if(k==='pick'){G.pick[me?'me':'him']=v;const a=G.pick.me,b=G.pick.him;draw();
-  if(a===undefined)sys('الطرف التاني اختار، دورك');else if(b===undefined)sys('اخترت، مستني الطرف التاني يختار...');
-  if(a!==undefined&&b!==undefined){const o=G.n==='rps'?['✊','✋','✌️']:Q[G.q];sys('انت: '+o[a]+' / هو: '+o[b]);if(G.n==='rps')sys(a===b?'تعادل':(a-b+3)%3===1?'كسبت 🎉':'خسرت');else sys(a===b?'اتفقتوا 🤝':'اختلفتوا');G=null;B.hidden=true}}}
-function act(k,v){if(!ws||ws.readyState!==1)return sys('مفيش اتصال، استنى ثانية');out({t:'g',k,v});game(k,v,true)}
-function draw(){const B=$('game');B.textContent='';
- if(G.n==='xo'||G.n==='c4'){const w=G.n==='c4'?7:3;B.style.gridTemplateColumns=`repeat(${w},44px)`;G.b.forEach((s,i)=>el('button',s,B,()=>act('move',i)))}
- else{const o=G.n==='rps'?['✊','✋','✌️']:Q[G.q]||[];B.style.gridTemplateColumns=`repeat(${o.length},minmax(0,1fr))`;el('small',G.pick.me===undefined?'اختار واحدة':'مستني الطرف التاني...',B);o.forEach((t,i)=>el('button',t,B,()=>{if(G.pick.me===undefined)act('pick',i)}).className=G.pick.me===i?'opt on':'opt')}}
-document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(peer){$('games').hidden=true;act('new',{n:b.dataset.n,q:Math.random()*Q.length|0})}});
-$('start').onclick=()=>{friend=null;connect(()=>{})};
-$('gbtn').onclick=()=>{$('games').hidden=!$('games').hidden};
-let sure=null;
-const calm=()=>{clearTimeout(sure);sure=null;$('next').textContent='التالي';$('next').className=''};
-$('next').onclick=()=>{if(!sure){$('next').textContent='متأكد؟';$('next').className='on';sure=setTimeout(calm,3000);return}calm();out({t:'next'})};
-$('keep').onclick=()=>{if(peer){out({t:'keep'});sys('طلبك اتبعت')}};
-$('report').onclick=()=>{if(peer){D.blocked.push(peer.id);delete D.friends[peer.id];save();out({t:'report'})}};
-let rec=null,playing=null;
-const icon=()=>{$('send').textContent=rec?'⬆️':$('text').value.trim()||friend?'➤':'🎤';$('cancel').hidden=!rec;$('text').disabled=!!rec;if(!rec)$('text').placeholder='اكتب حاجة...'};
-$('text').oninput=icon;
-function voice(src,d,me){add('',me);const p=$('log').lastChild;p.className='vn'+(me?' me':'');
- const a=new Audio(src),time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');let sp=0;
- const play=el('button','▶',p,()=>{if(a.paused){if(playing&&playing!==a)playing.pause();playing=a;a.play().catch(()=>sys('الصوت مش راضي يشتغل على المتصفح ده'))}else a.pause()});
- const bar=el('b','',el('i','',p)),len=el('small',time(d),p);
- const speeds=[1,1.5,2,.5],b=el('button','X1',p,()=>{sp=(sp+1)%4;a.playbackRate=a.defaultPlaybackRate=speeds[sp];b.textContent='X'+speeds[sp]});
- play.type=b.type='button';a.onplay=()=>play.textContent='⏸';a.onpause=()=>play.textContent='▶';
- a.ontimeupdate=()=>{bar.style.width=Math.min(100,a.currentTime/d*100)+'%';len.textContent=time(a.currentTime)};
- a.onended=()=>{bar.style.width='0';len.textContent=time(d)}}
-function stopRec(sendIt){if(!rec)return;rec.keep=sendIt;rec.r.stop();clearTimeout(rec.timer);rec=null;icon()}
-async function startRec(){if(!peer||rec)return;const to=peer;
- let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch{return sys('لازم تسمح للموقع يستخدم المايك')}
- if(peer!==to||rec)return stream.getTracks().forEach(t=>t.stop());
- const r=new MediaRecorder(stream,{audioBitsPerSecond:24000}),parts=[],start=Date.now(),me=rec={r};
- r.ondataavailable=e=>parts.push(e.data);
- r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const d=Math.max(1,(Date.now()-start)/1000);if(!me.keep||peer!==to)return;
-  const f=new FileReader();f.onload=()=>{if(peer!==to)return;if(f.result.length>380000)return sys('التسجيل كبير، سجّل أقصر');out({t:'voice',a:f.result,d});voice(f.result,d,true);chat.log.push(['🎤 رسالة صوتية',true]);if(!D.chats.includes(chat))D.chats.push(chat);save()};
-  f.readAsDataURL(new Blob(parts,{type:r.mimeType}))};
- r.start();me.timer=setTimeout(()=>stopRec(true),60000);icon();$('text').placeholder='🔴 بيسجل...'}
-$('cancel').onclick=()=>stopRec(false);
-$('form').onsubmit=e=>{e.preventDefault();if(rec)return stopRec(true);const t=$('text').value.trim();if(!t){if(!friend)startRec();return}
- if(friend)out({t:'fm',to:friend,key:D.friends[friend].key,text:t});else if(peer){out({t:'msg',text:t});line(t,true)}else return;$('text').value='';icon()};
-$('back').onclick=()=>{if(ws)ws.close();ws=null;home()};
-home();
+f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;s.textContent='بيتبعت...';
+ try{const d=Object.fromEntries(new FormData(f));d._subject='مشكلة في Meet With Me';
+  const r=await fetch('https://formsubmit.co/ajax/k_iidoo_200@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+  const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;f.reset();s.textContent='✅ رسالتك وصلت'}
+ catch{s.textContent='متبعتتش، جرّب تاني بعد شوية'}b.disabled=false};
 </script></body></html>
