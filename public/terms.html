@@ -1,3 +1,30 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الشروط والخصوصية</title><body style="font:17px system-ui;max-width:600px;margin:auto;padding:20px">
-<h1>الشروط</h1><p>الموقع للي عندهم 18 سنة أو أكتر فقط. ممنوع الإساءة والتحرش والمحتوى الجنسي والنصب. متشاركش بياناتك الشخصية.</p>
-<h1>الخصوصية</h1><p>الرسايل بتعدي على السيرفر ومبتتخزنش عليه. الشاتات بتتحفظ على جهازك 7 أيام، ومحادثات الأصحاب بتتشال بعد 30 يوم من غير نشاط. عند التبليغ بيتسجل الوقت ومعرّف مجهول للحساب. الاستضافة ممكن تسجل بيانات تقنية زي عنوان IP.</p></body></html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الشروط والخصوصية | Meet With Me</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.8 system-ui,sans-serif;color:#eef0ff;background:linear-gradient(135deg,#141233,#2b1b63,#141233);background-size:300% 300%;animation:bg 14s ease infinite;min-height:100vh}
+main{max-width:600px;margin:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+h1{margin:10px 0 0;text-align:center;font-size:2rem;color:#ffd23f}h2{margin:0 0 6px;font-size:1.2rem;color:#ffd23f}p{margin:0}
+section{background:#ffffff12;border:1px solid #ffffff22;border-radius:20px;padding:18px;animation:up .7s both}
+section:nth-of-type(2){animation-delay:.12s}section:nth-of-type(3){animation-delay:.24s}section:nth-of-type(4){animation-delay:.36s}
+a{color:#ffd23f;text-align:center}
+input,textarea,button{font:inherit;width:100%;border-radius:14px;border:2px solid #4b3df0;padding:12px;margin-top:10px;background:#141233;color:#fff}
+button{background:#4b3df0;font-weight:700;cursor:pointer;transition:transform .15s}button:active{transform:scale(.96)}
+@keyframes bg{50%{background-position:100% 100%}}@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>الشروط والخصوصية</h1>
+<section><h2>📜 الشروط</h2><p>الموقع للي عندهم 18 سنة أو أكتر فقط. ممنوع الإساءة والتحرش والمحتوى الجنسي والنصب. متشاركش بياناتك الشخصية.</p></section>
+<section><h2>⚖️ المسئولية</h2><p>المستخدم هو المسئول عن كل ما يكتبه أو يسجله أو يشاركه. صاحب الموقع لا يراجع المحادثات مسبقًا ولا يضمن هوية أي مستخدم أو سنه، ولا يتحمل، في الحدود التي يسمح بها القانون، مسئولية ما يصدر عن المستخدمين. لو حصلت إساءة دوس تبليغ.</p></section>
+<section><h2>🔒 الخصوصية</h2><p>بلدك بتتحدد تقريبيًا من عنوان IP وبتظهر للطرف التاني. الرسايل والفويس بيعدوا على السيرفر ومبيتخزنوش عليه، والطرف التاني يقدر يحتفظ بنسخة. سجل الكتابة بيتحفظ على جهازك 7 أيام، ومحادثات الأصحاب بتتشال بعد 30 يوم من غير نشاط. رسالة المشكلة بتتبعت لصاحب الموقع عن طريق خدمة FormSubmit.</p></section>
+<section id="report"><h2>🛠️ عندك مشكلة؟</h2>
+<form id="f"><input name="email" type="email" placeholder="إيميلك لو عايز رد (اختياري)">
+<textarea name="message" rows="4" required maxlength="2000" placeholder="اكتب المشكلة هنا"></textarea>
+<input name="_honey" tabindex="-1" autocomplete="off" hidden><button>إرسال</button></form><p id="s" role="status"></p></section>
+<a href="/">⬅ رجوع للشات</a>
+</main><script>
+f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;s.textContent='بيتبعت...';
+ try{const d=Object.fromEntries(new FormData(f));d._subject='مشكلة في Meet With Me';
+  const r=await fetch('https://formsubmit.co/ajax/k_iidoo_200@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+  const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;f.reset();s.textContent='✅ رسالتك وصلت'}
+ catch{s.textContent='متبعتتش، جرّب تاني بعد شوية'}b.disabled=false};
+</script></body></html>
