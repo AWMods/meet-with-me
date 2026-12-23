@@ -23,8 +23,10 @@ button{background:#4b3df0;font-weight:700;cursor:pointer;transition:transform .1
 <a href="/">⬅ رجوع للشات</a>
 </main><script>
 f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;s.textContent='بيتبعت...';
+ let why='';
  try{const d=Object.fromEntries(new FormData(f));d._subject='مشكلة في Meet With Me';
-  const r=await fetch('https://formsubmit.co/ajax/kiidoo200@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
-  const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;f.reset();s.textContent='✅ رسالتك وصلت'}
- catch{s.textContent='متبعتتش، جرّب تاني بعد شوية'}b.disabled=false};
+  const r=await fetch('https://formsubmit.co/ajax/k_iidoo_200@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+  const j=await r.json();if(!r.ok||String(j.success)!=='true'){why=j.message||r.status;throw 0}f.reset();s.textContent='✅ رسالتك وصلت'}
+ catch(x){s.textContent='متبعتتش: '+(why||x.message||'')+' ';
+  const a=document.createElement('a');a.textContent='ابعتها من تطبيق الإيميل';a.href='mailto:k_iidoo_200@gmail.com?subject=Meet%20With%20Me&body='+encodeURIComponent(f.message.value);s.append(a)}b.disabled=false};
 </script></body></html>
